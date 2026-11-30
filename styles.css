@@ -1,9 +1,175 @@
-:root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
-body { margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem); max-width: 44rem; }
-h1, h2 { line-height: 1.24; }
-h1 { margin-bottom: .25em; }
-h2 { margin: 1.7em 0 .5em; }
-a { color: LinkText; text-underline-offset: .16em; }
-nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-header, footer { border-block-end: 1px solid GrayText; padding-bottom: .8rem; }
-footer { border-block: 1px solid GrayText; padding-block: .8rem; margin-top: 2rem; }
+:root {
+  color-scheme: light dark;
+  --page: #f7f5ed;
+  --surface: #fffdf7;
+  --tint: #e6eee7;
+  --text: #24352e;
+  --muted: #4e6257;
+  --accent: #2c5747;
+  --line: #c7d3c9;
+  --measure: 48rem;
+  font: 100%/1.65 system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+
+a:hover { text-decoration-thickness: .15em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1;
+  padding: .5rem .75rem;
+  transform: translateY(-200%);
+  background: var(--surface);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header, .site-footer, main {
+  width: min(var(--measure), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.site-header, .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding-block: 1.2rem;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-footer { border-top: 1px solid var(--line); }
+
+.site-header nav, .site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+  font-size: .93rem;
+}
+
+.wordmark, h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
+
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+[aria-current="page"] { color: var(--text); font-weight: 700; }
+
+main { padding-block: clamp(2.25rem, 7vw, 4.25rem); }
+
+h1, h2 {
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+}
+
+h1 { font-size: clamp(2.6rem, 8vw, 4rem); }
+h2 { font-size: clamp(1.45rem, 4vw, 1.8rem); }
+p { margin: 0 0 1rem; }
+
+.date { color: var(--muted); font-size: .93rem; }
+
+.summary {
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: 0 .85rem .85rem 0;
+  background: var(--tint);
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.summary p, section > :last-child { margin-bottom: 0; }
+
+.contents {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  margin-block: 0 1rem;
+}
+
+.contents h2 { font: 700 1rem/1.35 system-ui, sans-serif; }
+
+.contents ol {
+  margin: 0;
+  padding-inline-start: 1.35rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+
+li { margin-block: .3rem; }
+.contents li { break-inside: avoid; }
+
+section {
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+section:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.details {
+  margin: 1rem 0;
+  padding: .25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+
+.details > div { padding-block: .7rem; }
+.details > div + div { border-top: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin-inline-start: 0; }
+
+@media (max-width: 36rem) {
+  .site-header, .site-footer, main { width: calc(100% - 2rem); }
+  .contents ol { columns: 1; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #17231e;
+    --surface: #202e27;
+    --tint: #263c32;
+    --text: #eff5eb;
+    --muted: #bfcec4;
+    --accent: #b7deca;
+    --line: #465d50;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --page: white;
+    --surface: white;
+    --tint: white;
+    --text: black;
+    --muted: #333;
+    --accent: black;
+    --line: #aaa;
+  }
+
+  .site-header, .site-footer, .skip-link, .contents { display: none; }
+  main { width: 100%; padding: 0; }
+  h1 { font-size: 2.5rem; }
+  h2 { break-after: avoid; }
+}
