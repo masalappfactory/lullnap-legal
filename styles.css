@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
+body { margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem); max-width: 44rem; }
+h1, h2 { line-height: 1.24; }
+h1 { margin-bottom: .25em; }
+h2 { margin: 1.7em 0 .5em; }
+a { color: LinkText; text-underline-offset: .16em; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+header, footer { border-block-end: 1px solid GrayText; padding-bottom: .8rem; }
+footer { border-block: 1px solid GrayText; padding-block: .8rem; margin-top: 2rem; }
